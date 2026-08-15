@@ -2,7 +2,7 @@
 // POST /api/admin-config -> { passcode, price, serviceName, stripeLink } to update them
 export async function onRequestGet({ env }) {
   const raw = await env.AUDIT_KV.get("config:public");
-  const cfg = raw ? JSON.parse(raw) : { price: "$149", serviceName: "Operations Audit", stripeLink: "" };
+  const cfg = raw ? JSON.parse(raw) : { price: "$149.00", serviceName: "Operations Audit", stripeLink: "" };
   return new Response(JSON.stringify(cfg), { headers: { "Content-Type": "application/json" } });
 }
 

@@ -109,7 +109,7 @@ async function notifyOwner(request, env) {
 
 async function adminConfigGet(env) {
   const raw = await env.AUDIT_KV.get("config:public");
-  const cfg = raw ? JSON.parse(raw) : { price: "$149", serviceName: "Operations Audit", stripeLink: "" };
+  const cfg = raw ? JSON.parse(raw) : { price: "$149.00", serviceName: "Operations Audit", stripeLink: "" };
   return json(cfg);
 }
 
