@@ -3,8 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Field Audit — Operations Audit for Local Businesses</title>
+<title>Field Audit — AI Operations Audit for Local Businesses</title>
+<meta name="description" content="Field Audit is a one-time AI operations audit for local business owners. Answer a guided interview about staffing, orders, routing and costs, and get a plain-English report on where to cut costs and earn more.">
+<link rel="canonical" href="https://field-audit-site.cbg9245.workers.dev/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1B2430">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Field Audit">
+<meta property="og:title" content="Find out where your business is quietly leaking money">
+<meta property="og:description" content="A guided AI interview about how your business really runs, turned into a plain-English report on where to cut costs and where to earn more. One-time fee, no subscription.">
+<meta property="og:url" content="https://field-audit-site.cbg9245.workers.dev/">
+<meta property="og:image" content="https://field-audit-site.cbg9245.workers.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Field Audit — find out where your business is quietly leaking money">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find out where your business is quietly leaking money">
+<meta name="twitter:description" content="A guided AI interview about how your business really runs, turned into a plain-English report on where to cut costs and where to earn more.">
+<meta name="twitter:image" content="https://field-audit-site.cbg9245.workers.dev/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://field-audit-site.cbg9245.workers.dev/#org",
+      "name": "Field Audit",
+      "url": "https://field-audit-site.cbg9245.workers.dev/",
+      "logo": "https://field-audit-site.cbg9245.workers.dev/og-image.png",
+      "areaServed": "US"
+    },
+    {
+      "@type": "WebSite",
+      "name": "Field Audit",
+      "url": "https://field-audit-site.cbg9245.workers.dev/",
+      "publisher": { "@id": "https://field-audit-site.cbg9245.workers.dev/#org" }
+    },
+    {
+      "@type": "Service",
+      "name": "Operations Audit",
+      "serviceType": "Business operations audit",
+      "description": "A guided AI interview about staffing, order taking, routing, tools and costs, delivered as a written report with cost-cutting and profit opportunities.",
+      "provider": { "@id": "https://field-audit-site.cbg9245.workers.dev/#org" },
+      "audience": { "@type": "BusinessAudience", "audienceType": "Local small business owners" },
+      "areaServed": "US"
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -60,7 +109,7 @@
   .tstep span{display:block;font-size:12.5px;color:var(--ivory-45);margin-top:2px;}
 
   .pricing{padding:48px 0;border-bottom:1px solid var(--border-soft);display:flex;gap:24px;flex-wrap:wrap;}
-  .price-card{flex:1;min-width:270px;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));border:1px solid var(--border-soft);border-radius:16px;padding:30px;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);position:relative;overflow:hidden;}
+  .price-card{flex:1;min-width:270px;max-width:520px;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));border:1px solid var(--border-soft);border-radius:16px;padding:30px;box-shadow:0 24px 60px -24px rgba(0,0,0,.55);position:relative;overflow:hidden;}
   .price-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--emerald),var(--amber));}
   .price-card .tag{font-family:'Inter';font-weight:600;font-size:11px;letter-spacing:.08em;color:var(--ivory-45);text-transform:uppercase;}
   .price-card .amt{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:700;margin:10px 0 6px;color:var(--ivory);}
@@ -80,7 +129,60 @@
   .doc-card ul li b{font-family:'JetBrains Mono',monospace;color:var(--emerald);font-weight:600;}
   .doc-card ul li.leak b{color:#B5651D;}
 
-  footer{padding:32px 0 60px;color:var(--ivory-45);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  html{scroll-behavior:smooth;}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--amber-light);outline-offset:3px;border-radius:6px;}
+  .skip-link{position:absolute;left:-9999px;top:8px;background:var(--ivory);color:var(--ink-text);padding:10px 14px;border-radius:8px;z-index:100;font-weight:600;font-size:14px;}
+  .skip-link:focus{left:12px;}
+
+  .nav-right{display:flex;align-items:center;gap:22px;}
+  .nav-link{color:var(--ivory-70);text-decoration:none;font-size:14px;font-weight:500;}
+  .nav-link:hover{color:var(--ivory);}
+  .btn-sm{padding:10px 18px;font-size:14px;}
+
+  .trust-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--ivory-45);font-size:13px;}
+  .trust-row span{display:inline-flex;align-items:center;gap:7px;}
+  .trust-row svg{color:var(--emerald-light);flex:none;}
+  .cta-note{font-size:13px;color:var(--ivory-45);margin-top:12px;}
+
+  .section{padding:56px 0;border-bottom:1px solid var(--border-soft);}
+  .section .kicker{font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--amber-light);text-transform:uppercase;margin-bottom:10px;display:block;}
+  .section h2{font-family:'Fraunces',serif;font-weight:600;font-size:31px;line-height:1.18;letter-spacing:-.01em;margin:0 0 12px;color:var(--ivory);max-width:640px;}
+  .section .intro{color:var(--ivory-70);font-size:16px;line-height:1.65;max-width:600px;margin:0 0 30px;}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:step;}
+  .step{background:var(--bg-1);border:1px solid var(--border-soft);border-radius:14px;padding:24px;position:relative;}
+  .step::before{counter-increment:step;content:counter(step);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;color:var(--amber-light);display:block;margin-bottom:14px;}
+  .step h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0 0 8px;color:var(--ivory);}
+  .step p{margin:0;color:var(--ivory-70);font-size:14.5px;line-height:1.65;}
+
+  .cover-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .cover{border:1px solid var(--border-soft);border-radius:12px;padding:20px 22px;background:linear-gradient(180deg,var(--bg-1),transparent);}
+  .cover h3{font-size:15px;font-weight:600;margin:0 0 6px;color:var(--ivory);display:flex;align-items:center;gap:10px;}
+  .cover h3 i{width:8px;height:8px;border-radius:50%;background:var(--emerald-light);display:inline-block;flex:none;}
+  .cover p{margin:0;color:var(--ivory-70);font-size:14px;line-height:1.6;}
+
+  .price-cta{width:100%;}
+  .price-fine{font-size:12.5px;color:var(--ivory-45);margin-top:12px;text-align:center;line-height:1.5;}
+
+  .faq{max-width:700px;}
+  .faq details{border-bottom:1px solid var(--border-soft);padding:4px 0;}
+  .faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:16px 28px 16px 0;position:relative;color:var(--ivory);}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:24px;font-weight:400;color:var(--emerald-light);transition:transform .2s;}
+  .faq details[open] summary::after{transform:rotate(45deg);}
+  .faq details p{margin:0 0 18px;color:var(--ivory-70);font-size:15px;line-height:1.7;}
+
+  .final-cta{text-align:center;padding:64px 0 56px;}
+  .final-cta h2{margin-left:auto;margin-right:auto;}
+  .final-cta .intro{margin-left:auto;margin-right:auto;}
+
+  .disclaimer{font-size:12.5px;line-height:1.6;color:var(--ivory-45);max-width:700px;padding:26px 0 0;}
+  footer{padding:24px 0 60px;color:var(--ivory-45);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;}
+  footer .flinks{display:flex;gap:18px;flex-wrap:wrap;}
+  footer a{color:var(--ivory-45);text-decoration:none;}
+  footer a:hover{color:var(--ivory);text-decoration:underline;}
+  footer .admin-link{font-size:12.5px;}
+  noscript .ns{max-width:620px;margin:80px auto;padding:0 24px;color:var(--ivory);font-family:'Inter',sans-serif;line-height:1.6;}
 
   .screen{max-width:640px;margin:70px auto;padding:0 24px;}
   .screen h2{font-family:'Fraunces',serif;font-size:27px;font-weight:600;margin-bottom:6px;color:var(--ivory);}
@@ -124,10 +226,13 @@
   .admin-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;}
   .admin-panel{background:var(--bg-1);border:1px solid var(--border);border-radius:12px;padding:28px;max-width:480px;width:100%;max-height:86vh;overflow-y:auto;}
 
-  @media(max-width:640px){ .hero h1{font-size:32px;} .timeline{flex-direction:column;gap:18px;} }
+  @media(max-width:640px){ .hero h1{font-size:32px;} .timeline{flex-direction:column;gap:18px;} .section h2{font-size:26px;} .nav-link{display:none;} .section{padding:44px 0;} }
+  @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} .findings .dot,.typing span{animation:none;} .frow,.ftotal{transition:none;} }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<noscript><div class="ns"><h1 style="font-family:'Fraunces',serif;">Field Audit</h1><p>Field Audit is a one-time AI operations audit for local business owners: a guided interview about staffing, order taking, routing and costs, turned into a plain-English report on where to cut costs and earn more.</p><p>This site needs JavaScript to run the interview and checkout. Please enable JavaScript and reload the page.</p></div></noscript>
 <div id="root"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -275,7 +380,7 @@ function FindingsStrip(){
   const total = SAMPLE_FINDINGS.reduce((s,f)=>s+f.amt,0);
   return (
     <div className="findings">
-      <div className="fh"><span className="dot"></span>Live sample — what the audit finds</div>
+      <div className="fh"><span className="dot"></span>Illustrative example — what an audit can surface</div>
       {SAMPLE_FINDINGS.map((f,i)=>(
         <div key={i} className={"frow"+(shown>i?" show":"")}>
           <span>{f.label}</span>
@@ -283,55 +388,149 @@ function FindingsStrip(){
         </div>
       ))}
       <div className={"ftotal"+(shown>SAMPLE_FINDINGS.length?" show":"")}>
-        <span className="flabel">Found so far</span>
+        <span className="flabel">Example total</span>
         <span className="fval">${total.toLocaleString()}/mo</span>
       </div>
     </div>
   );
 }
 
+const SUPPORT_EMAIL = "blaineguidry37@yahoo.com";
+
+function IconCheck(){
+  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>;
+}
+
+const HOW_STEPS = [
+  {t:"Pay once", d:"Secure checkout through Stripe. No account to create, no subscription, no recurring charges."},
+  {t:"Answer a guided interview", d:"About 15–20 minutes of plain questions on how your business really runs. Do it right now in chat, or book a time in the next two weeks."},
+  {t:"Get your report by email", d:"A written report with cost-cutting opportunities, profit opportunities, risks to watch, and prioritized next steps."},
+];
+
+const COVERS = [
+  {t:"Staffing & scheduling", d:"Who does what, how shifts get set, and where labor is stacked up when it isn't needed."},
+  {t:"Order taking & customer flow", d:"How orders and bookings come in, who touches them, and what causes mistakes."},
+  {t:"Operations & routing", d:"The steps to get work done, where things get stuck, and any single bottleneck."},
+  {t:"Tools & systems", d:"What runs on software, what still runs on paper or memory, and what doesn't talk to what."},
+  {t:"Costs & waste", d:"Your biggest recurring expenses, overtime, waste, and subscriptions you're paying for but barely using."},
+  {t:"Pricing & revenue", d:"How prices are set, what's most and least profitable, and repeat versus new customers."},
+];
+
+const FAQ = [
+  {q:"What exactly do I get?", a:"A written operations report, emailed to you right after the interview. It covers cost-cutting opportunities, profit opportunities, operational risks to watch, and a short prioritized list of next steps. It's based only on what you tell the interviewer."},
+  {q:"How long does the interview take?", a:"About 15–20 minutes. You can start immediately in a chat window, or schedule a time within the next two weeks."},
+  {q:"Who is this for?", a:"Owner-run local businesses with real day-to-day operations: restaurants and cafes, retail shops, trades and home services, salons and similar. If you have staff, orders or jobs, and costs to keep an eye on, it applies to you."},
+  {q:"Is this a replacement for an accountant or consultant?", a:"No. The interview and report are AI-generated. They point to places worth a closer look, and any dollar impacts are directional estimates rather than guarantees. The report is not accounting, tax, legal or financial advice."},
+  {q:"How does payment work?", a:"You pay once through Stripe's secure checkout. Your card details go to Stripe and are never seen or stored by this site. There is no subscription."},
+  {q:"What happens to my answers?", a:"Your answers are processed by an AI service to run the interview and write your report, and your report is emailed to you. The site owner also receives a copy of completed audits. The Privacy Policy explains this in full."},
+  {q:"What if something goes wrong or I have a question?", a:"Email us at "+SUPPORT_EMAIL+" and we'll help. That includes billing questions and any problem receiving your report."},
+];
+
 function Landing({cfg,onStart,onAdmin}){
   return (
     <div className="wrap">
-      <nav><span className="mark">Field <b>Audit</b></span><button className="admin-link" onClick={onAdmin}>owner login</button></nav>
-      <div className="hero">
-        <span className="eyebrow">For local business owners</span>
+      <nav aria-label="Main">
+        <span className="mark">Field <b>Audit</b></span>
+        <div className="nav-right">
+          <a className="nav-link" href="#how">How it works</a>
+          <a className="nav-link" href="#faq">FAQ</a>
+          <button className="btn-primary btn-sm" onClick={onStart}>Get started</button>
+        </div>
+      </nav>
+      <main id="main">
+      <header className="hero">
+        <span className="eyebrow">AI operations audit for local business owners</span>
         <h1>Find out where your business is quietly leaking money.</h1>
-        <p className="lead">A structured AI interview about how your business actually runs — staffing, order taking, routing, costs — turned into a plain-English report on where to cut costs and where to make more.</p>
+        <p className="lead">Answer a guided interview about how your business actually runs — staffing, orders, routing, costs — and get a plain-English report on where to cut costs and where to earn more.</p>
         <FindingsStrip />
         <button className="btn-primary" onClick={onStart}>Start My {cfg.serviceName} — <span className="amt-inline">{cfg.price}</span></button>
-        <div className="timeline" style={{marginTop:36}}>
-          <div className="tstep"><div className="ticon"><IconPay/></div><div><b>Pay once</b><span>Secure checkout, no account needed</span></div></div>
-          <div className="tstep"><div className="ticon"><IconChat/></div><div><b>Interview</b><span>Now, or scheduled for later</span></div></div>
-          <div className="tstep"><div className="ticon"><IconDoc/></div><div><b>Report</b><span>Emailed straight to you</span></div></div>
+        <div className="cta-note">One-time fee. No subscription. Report emailed to you when you finish.</div>
+        <div className="trust-row">
+          <span><IconCheck/>Secure checkout by Stripe</span>
+          <span><IconCheck/>About 15–20 minutes</span>
+          <span><IconCheck/>Start now or schedule for later</span>
         </div>
-      </div>
-      <div className="pricing">
-        <div className="price-card">
-          <div className="tag">One-time</div>
-          <div className="amt">{cfg.price}</div>
-          <ul>
-            <li><b>15–20 min interview</b> — right now or scheduled</li>
-            <li><b>Full written report</b> covering staffing, order flow, routing, costs, pricing</li>
-            <li><b>Emailed automatically</b> the moment it's ready</li>
-            <li>No subscription, no contract</li>
-          </ul>
+      </header>
+
+      <section className="section" id="how" aria-labelledby="how-h">
+        <span className="kicker">How it works</span>
+        <h2 id="how-h">Three steps, no software to install</h2>
+        <p className="intro">You don't need to prepare anything or pull any reports. Just talk through your business the way you would with a sharp new manager.</p>
+        <div className="steps">
+          {HOW_STEPS.map((s,i)=>(<div className="step" key={i}><h3>{s.t}</h3><p>{s.d}</p></div>))}
         </div>
-      </div>
-      <div className="preview-panel">
-        <h3>What your report looks like</h3>
-        <div className="sub">A real excerpt style — plain-English findings, not jargon.</div>
-        <div className="doc-card">
-          <span className="doc-tag">Sample excerpt</span>
-          <h4>Cost-Cutting Opportunities</h4>
-          <ul>
-            <li className="leak">Weekend shifts consistently overlap by 90 minutes — an estimated <b>$340/mo</b> in avoidable labor cost.</li>
-            <li className="leak">Comps are logged informally with no sign-off — untracked losses near <b>$180/mo</b>.</li>
-            <li>Moving the supplier order day from Friday to Wednesday would avoid recurring rush fees, saving roughly <b>$90/mo</b>.</li>
-          </ul>
+      </section>
+
+      <section className="section" id="covers" aria-labelledby="covers-h">
+        <span className="kicker">What the audit covers</span>
+        <h2 id="covers-h">The places money tends to slip through</h2>
+        <p className="intro">The interview walks through the whole business, one area at a time, and asks follow-ups where a detail looks like it matters.</p>
+        <div className="cover-grid">
+          {COVERS.map((c,i)=>(<div className="cover" key={i}><h3><i></i>{c.t}</h3><p>{c.d}</p></div>))}
         </div>
-      </div>
-      <footer><span>© Field Audit</span><span>Built for small businesses that run on gut instinct, not spreadsheets.</span></footer>
+      </section>
+
+      <section className="section" aria-labelledby="sample-h">
+        <div className="preview-panel" style={{paddingBottom:0}}>
+          <span className="kicker" style={{display:"block",fontWeight:600,fontSize:12,letterSpacing:".1em",color:"var(--amber-light)",textTransform:"uppercase",marginBottom:10}}>Sample report</span>
+          <h3 id="sample-h" style={{fontSize:28,lineHeight:1.18,maxWidth:640,margin:"0 0 8px"}}>Plain-English findings, not jargon</h3>
+          <div className="sub">An illustrative excerpt showing the style of the report. Figures are examples, not results from a real customer.</div>
+          <div className="doc-card">
+            <span className="doc-tag">Example only</span>
+            <h4>Cost-Cutting Opportunities</h4>
+            <ul>
+              <li className="leak">Weekend shifts consistently overlap by 90 minutes — an estimated <b>$340/mo</b> in avoidable labor cost.</li>
+              <li className="leak">Comps are logged informally with no sign-off — untracked losses near <b>$180/mo</b>.</li>
+              <li>Moving the supplier order day from Friday to Wednesday would avoid recurring rush fees, saving roughly <b>$90/mo</b>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="pricing" aria-labelledby="price-h">
+        <span className="kicker">Pricing</span>
+        <h2 id="price-h">One price. Nothing else to buy.</h2>
+        <div className="pricing" style={{padding:"18px 0 0",border:"none"}}>
+          <div className="price-card">
+            <div className="tag">One-time</div>
+            <div className="amt">{cfg.price}</div>
+            <ul>
+              <li><b>15–20 min interview</b> — right now or scheduled</li>
+              <li><b>Full written report</b> covering staffing, order flow, routing, costs, pricing</li>
+              <li><b>Emailed automatically</b> the moment it's ready</li>
+              <li>No subscription, no contract</li>
+            </ul>
+            <button className="btn-primary price-cta" onClick={onStart}>Start My {cfg.serviceName}</button>
+            <div className="price-fine">Secure checkout by Stripe.</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="faq" aria-labelledby="faq-h">
+        <span className="kicker">Questions</span>
+        <h2 id="faq-h">Good things to know before you start</h2>
+        <div className="faq" style={{marginTop:22}}>
+          {FAQ.map((f,i)=>(<details key={i}><summary>{f.q}</summary><p>{f.a}</p></details>))}
+        </div>
+      </section>
+
+      <section className="final-cta" aria-labelledby="final-h">
+        <h2 id="final-h" style={{fontFamily:"'Fraunces',serif",fontWeight:600,fontSize:31,lineHeight:1.18,letterSpacing:"-.01em",margin:"0 auto 12px",maxWidth:640}}>Spend 20 minutes. See what you've been missing.</h2>
+        <p className="intro" style={{color:"var(--ivory-70)",fontSize:16,lineHeight:1.65,maxWidth:560,margin:"0 auto 26px"}}>Most owners know something is off but can't point to it. The audit helps you point to it.</p>
+        <button className="btn-primary" onClick={onStart}>Start My {cfg.serviceName} — <span className="amt-inline">{cfg.price}</span></button>
+      </section>
+      </main>
+
+      <div className="disclaimer">Field Audit uses AI to conduct the interview and write the report. Reports are guidance based solely on the information you provide; dollar figures are directional estimates, not guarantees. Nothing here is accounting, tax, legal or financial advice.</div>
+      <footer>
+        <span>© {new Date().getFullYear()} Field Audit</span>
+        <div className="flinks">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href={"mailto:"+SUPPORT_EMAIL}>Contact</a>
+          <button className="admin-link" onClick={onAdmin}>Owner login</button>
+        </div>
+      </footer>
     </div>
   );
 }

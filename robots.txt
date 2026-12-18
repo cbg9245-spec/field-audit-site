@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://field-audit-site.cbg9245.workers.dev/sitemap.xml
