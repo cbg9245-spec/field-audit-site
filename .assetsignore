@@ -1,0 +1,9 @@
+# Files that should NOT be publicly downloadable from the website
+worker.js
+wrangler.jsonc
+READ.md
+functions
+node_modules
+.git
+.github
+.assetsignore
